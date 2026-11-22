@@ -1,0 +1,43 @@
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0 16px;
+}
+
+.lesson13-container {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.lesson13-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.lesson13-card {
+    background-color: aqua;
+    padding: 16px;
+    border-radius: 16px;
+}
+
+/* 600px以上 */
+@media (min-width: 600px) {
+    .lesson13-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* 900px以上 */
+@media (min-width: 900px) {
+    .lesson13-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

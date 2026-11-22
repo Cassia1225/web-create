@@ -5,18 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <style>
-        @media (max-width:600px) {
+        body {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+        
+        @media (min-width:600px) {
             body {
                 transition: background-color 3s ease;
                 background-color: aquamarine;
             }
                 }
+
+        @media (min-width:900px) {
+            body {
+                transition: background-color 3s ease;
+                background-color: blue;
+            }
+        }
     </style>
 </head>
 <body>
     <h1>hello</h1>
     <button type="buton">click</button>
     <p>これはマルチ対応のコードです。</p>
+    <img src="miku1.jpeg" alt="ミク1" width=50% height=auto>
 
 </body>
 </html>
