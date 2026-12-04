@@ -1,16 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <script src="main.js" defer></script>
     <style>
+        :root {
+            --color-primary: #0bcaeb;
+            --color-valid: green;
+            --color-invalid: red;
+            --color-input:#e0d4e1;
+        }
         .register-form {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+
             max-width: 450px;
             width: 100%;
             margin: 0 auto;
-            border: 2px solid #fff;
+            border: 2px solid var(--color-primary);
+        }
+
+        .register-form__input {
+            border: 2px solid var(--color-input);
+            &:user-invalid {
+                border-color: var(--color-invalid);
+            }
+
+            &:user-valid {
+                border-color: var(--color-valid);
+            }
         }
         
     </style>
@@ -29,6 +52,9 @@
                 id="username"
                 name="username"
                 class="register-form__input"
+                required
+                minlength="3"
+                maxlength="20"
             >
         </div>
 
@@ -42,6 +68,7 @@
                 id="email"
                 name="email"
                 class="register-form__input"
+                required
             >
         </div>
 
@@ -55,12 +82,31 @@
                 id="password"
                 name="password"
                 class="register-form__input"
+                required
+                minlength="8"
             >
         </div>
 
         <!-- 確認用パスワード -->
+         <div class="register-form__field">
+            <label for="confirmPassword">確認用</label>
+
+            <input type="password" id="confirmPassword" class="register-form__input" autocomplete="new-password" required>
+         </div>
 
         <!-- 利用目的 -->
+         <div class="register-form__field">
+            <select name="usePurpose" id="usePurpose" class="register-form__input" required>
+                <option value="">利用目的</option>
+                <option value="study">学習</option>
+                <option value="play">遊び</option>
+            </select>
+         </div>
+
+         <div class="register-form__agreement">
+            <label for="">利用規約</label>
+            <input type="checkbox" required id="agree" name="agree" value="yes">
+         </div>
 
         <!-- 利用規約への同意 -->
 
