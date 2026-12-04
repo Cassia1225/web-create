@@ -45,13 +45,15 @@
            ========================================= */
         .floating-dock-wrapper {
             position: fixed;
-            bottom: max(24px, env(safe-area-inset-bottom)); /* iPhone等の下部バー回避 */
+            bottom: max(30px, env(safe-area-inset-bottom)); /* iPhone等の下部バー回避 */
             left: 50%;
+            top: 0px;
             transform: translateX(-50%);
             display: flex;
             align-items: center;
             gap: 12px;
             z-index: 100;
+
         }
 
         /* =========================================
@@ -106,22 +108,22 @@
             place-items: center;
             color: #ffffff;
             cursor: pointer;
-            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.25s;
+            transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.25s;
         }
 
         .circle-btn:hover {
             background: rgba(255, 255, 255, 0.24);
-            transform: scale(1.06); /* ホバーで少し膨らむ */
+            transform: scale(2.06); /* ホバーで少し膨らむ */
         }
 
         .circle-btn:active {
-            transform: scale(0.94); /* クリックで水滴のように沈む */
+            transform: scale(1.54); /* クリックで水滴のように沈む */
         }
 
         /* アイコンサイズ調整 */
         svg {
-            width: 20px;
-            height: 20px;
+            width: 24px;
+            height: 24px;
             stroke: currentColor;
             stroke-width: 2;
             fill: none;
@@ -130,7 +132,7 @@
 </head>
 <body>
 
-    <p style="opacity: 0.8;">下にスクロールしても下部のガラスバーが追従します</p>
+    <p style="opacity: 0.8;"></p>
 
     <!-- 画面下部のフローティングUI -->
     <div class="floating-dock-wrapper">

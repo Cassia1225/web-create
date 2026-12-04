@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --text-color: #ffffff;
+            --background-color: #000;
+            --radius-card: 20px;
+            --shadow-card: 0 8px 24px rgb(15 23 42 / 10%); 
+        }
+
+        .spot-card {
+            padding: 20px;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            transition: transform 1s ease;
+
+            &:hover {
+                transform: translateY(-10px);
+            }
+        }
+
+        .spot-card__image {
+            display: block;
+            width: 1000px;
+            height: auto;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+
+            &:hover {
+                transform: translateY(-5px);
+            }
+        }
+
+        .spot-card--featured {
+            border: 3px solid #000;
+            border-color: var(--background-color)
+        }            
+
+        @media (prefers-reduced-motion: reduce) {
+            .spot-card__image {
+                transition: none;
+
+                &:hover {
+                    transform: none;
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <main class="container">
+        <h1>おすすめスポット</h1>
+
+        <article class="spot-card spot-card--featured" >
+            <img
+                class="spot-card__image"
+                src="image.jpeg"
+                alt="湖の風景"
+            >
+
+            <div class="spot-card__content">
+                <h2 class="spot-card__title">
+                    河口湖
+                </h2>
+
+                <p class="spot-card__description">
+                    自然豊かな風景スポットです。
+                </p>
+            </div>
+        </article>
+    </main>
+
+</body>
+</html>

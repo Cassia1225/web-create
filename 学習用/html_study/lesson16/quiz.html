@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lesson16</title>
+
+    <style>
+        :root {
+            --color-primary: #007f8e;
+            --color-second: #581db0;
+            --margin-center: 0 auto;
+            --margin-top: 20px;
+        }
+
+        .form__userform {
+            width: 50%;
+            margin: var(--margin-center);
+            margin-top: var(--margin-top);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form__userform-input:focus {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 3px;
+        }
+
+        .select__goal {
+            margin: var(--margin-center);
+            width: 20%;
+            margin-bottom: 30px;
+        }
+
+        .checkbox__agree {
+            margin: var(--margin-center);
+            accent-color: var(--color-primary);
+        }
+
+        .select__goal {
+            margin-top: var(--margin-top);
+        }
+        
+        .button__submit {
+            color: var(--color-primary);
+            transition: color 1s ease;
+
+            &:active {
+                color: var(--color-second);
+            }
+        }
+    </style>
+</head>
+<body>
+    <form action="#" name="form" class="form__userform" method="post">
+        <label for="username">名前</label>
+        <input type="text" id="username" class="form__userform-input" name="username" placeholder="名前">
+        <label for="usermail">メール</label>
+        <input type="email" id="usermail" class="form__userform-input" name="usermail" placeholder="test@gmail.com">
+        <label for="pass">パスワード</label>
+        <input type="password" id="pass" class="form__userform-input" name="pass" placeholder="パスワード">
+
+        <select name="goal" class="select__goal">
+            <option value="">利用目的</option>
+            <option value="学習">学習</option>
+            <option value="勉強">勉強</option>
+            <option value="学び">学び</option>
+        </select>
+
+        <div class="checkbox__agree">
+            <label for="use" class="input__agree">同意する</label>
+            <input type="checkbox" value="agree" class="input__agree" id="use" name="use">
+        </div>
+        
+        <button type="submit" class="button__submit">送信</button>
+
+    </form>
+</body>
+</html>

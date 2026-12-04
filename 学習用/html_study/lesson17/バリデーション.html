@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        #register-form {
+            display: flex;
+            flex-direction: row;
+        }
+        .register-form__input {
+            border: 2px solid #64748b;
+            border-radius: 8px;
+            padding: 12px;
+            transition:  border-color 0.5s ease;
+
+            &:focus {
+                outline: 2px solid #007f8e;
+                outline-offset: 2px;
+            }
+
+            &:user-invalid {
+                border-color: #dc2626;
+            }
+
+            &:user-valid {
+                border-color: #36eeff;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <form action="#" name="register-form" id="register-form" method="post">
+        <label for="username">ユーザー名</label>
+
+        <input
+            class="register-form__input"
+            type="text"
+            id="username"
+            name="username"
+            required="required"
+        >
+
+           <input
+                class="register-form__input"
+                type="text"
+                name="username"
+                minlength="3"
+                maxlength="20"
+                required
+            >
+
+        <input class="register-form__input" type="text" name="code" pattern="[0-9]{4}" inputmode="numeric" required placeholder="正規表現">
+
+        <input class="register-form__input" type="email" name="mail" id="mail" placeholder="email">
+
+
+        <button type="submit">click</button>
+    </form>
+</body>
+</html>

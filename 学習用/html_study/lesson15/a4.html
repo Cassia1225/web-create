@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        :root {
+            --color-primary: #0891b2;
+            --color-text: #17324d;
+            --color-surface: #ffffff;
+
+            --radius-card: 16px;
+            --space-card: 24px;
+
+            --shadow-card: 0 8px 24px rgb(15 23 42 / 10%);
+        }
+
+        .spot-card {
+            background-color: white;
+            border: 1px solid #d4e2ed;
+        }
+
+    .spot-card--featured {
+        background-color: #e0f7fa;
+        border-color: #0891b2;
+    }
+
+    .spot-card{
+        background-color: var(--color-surface);
+        color: var(--color-text);
+
+        padding: var(--space-card);
+        border-radius: var(--radius-card);
+
+        box-shadow: var(--shadow-card);
+
+        &:hover{
+            transform: translateY(-30px);
+        }
+    }
+
+    </style>
+</head>
+<body>
+    <article class="spot-card spot-card--featured">
+        <h2 class="spot-card__title">
+            おすすめスポット
+        </h2>
+    </article>
+</body>
+</html>

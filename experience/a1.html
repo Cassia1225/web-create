@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        ul {
+            border: 2px solid skyblue;
+            list-style: none;
+            padding-left: 1.5em;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 1.8em;
+            line-height: 1.8;
+        }
+
+        ul li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1.4em;
+            height: 1.4em;
+            background-image: url(../assets/images/yajuu1.png);
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        ol {
+            list-style-type: hiragana;
+        }
+
+        .moji {
+            color: #248b5b;
+        }
+
+        p {
+            color: #000;
+        }
+
+    </style>
+</head>
+<body>
+    <ul>
+        <li>html</li>
+        <li>css</li>
+        <li>js</li>
+        <li>ts</li>
+        <li>next</li>
+        <li>nuxt</li>
+    </ul>
+
+    <ol>
+        <li>html</li>
+        <li>css</li>
+        <li>js</li>
+    </ol>
+
+    <p class="moji" id="moji-id">これは何色になるのでしょうか</p>
+</body>
+</html>

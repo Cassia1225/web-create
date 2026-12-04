@@ -6,48 +6,29 @@
     <title>Document</title>
 
     <style>
-
-        .hero {
-            height: 300px;
-            background-image: url("image2.jpeg");
-            background-size: contain;
-            background-position:bottom;
-            background-repeat: no-repeat;
-        }
-
-        .spot-image {
-            width: 100%;
-            height: 200px;
-            object-fit: contain;
-            object-fit: center top;
-            transition: transform 1s ease;
-            animation: fadeIn 1s ease-out both;
-        }
-
         .spot-image:hover {
-            transform: translateY(-5px);
+            animation: bounce 1s ease-in-out     infinite;
         }
 
         @keyframes bounce {
             0% {
                 transform: translateY(0);
             }
-
             50% {
                 transform: translateY(-12px);
             }
-
             100% {
-                transform: translateY(0px);
+                transform: translateY(0);
             }
         }
+
     </style>
 </head>
 <body>
-    <img src="image.jpeg" alt="test" class="spot-image">
+    <img class="spot-image" src="https://static.gltjp.com/glt/data/article/22000/21054/20250619_195400_abcf4521_w1920.webp" alt="富士山の画像">
+    <div class="hero">
+        <h1>旅先で見つけよう</h1>
+        
+    </div>
 </body>
-
-<div class="hero">
-
-</div>
 </html>

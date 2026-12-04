@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>Lesson 14</title>
+    <style>
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .spot-card {
+            max-width: 450px;
+            border-radius: 16px;
+            border: 2px solid #000;
+            transition: transform 0.3s ease;
+            animation: fadeIn 1s ease-in-out 3;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .spot-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 99px;
+        }
+
+        .spot-card:hover{
+            transform: translateY(-5px);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .spot-content {
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <h1>おすすめスポット</h1>
+
+        <article class="spot-card">
+            <img
+                class="spot-image"
+                src="image.jpeg"
+                alt="湖の風景"
+            >
+
+            <div class="spot-content">
+                <h2>河口湖</h2>
+                <p>自然豊かな風景スポットです。</p>
+            </div>
+        </article>
+    </main>
+</body>
+</html>

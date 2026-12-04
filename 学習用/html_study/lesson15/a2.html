@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Player UI</title>
+  <style>
+    :root {
+      --bg-main: #1e1e1e;
+      --bg-sidebar: #252527;
+      --bg-glass: rgba(44, 44, 46, 1);
+      --bg-pill: rgba(255, 255, 255, 0.1);
+      --bg-hover: rgba(255, 255, 255, 0.07);
+      --bg-active: rgba(255, 255, 255, 0.14);
+      --text-primary: #ffffff;
+      --text-secondary: #98989d;
+      --accent-blue: #2774d3;
+      --accent-star: #ffd60a;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --sidebar-width: 240px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 1. 左サイドバー */
+    .sidebar {
+      width: var(--sidebar-width);
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+
+    .window-controls {
+      display: flex;
+      gap: 8px;
+      padding: 4px 8px 20px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .dot.red { background: #ff5f56; }
+    .dot.yellow { background: #ffbd2e; }
+    .dot.green { background: #27c93f; }
+
+    .nav-section {
+      margin-bottom: 20px;
+    }
+
+    .nav-section-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 0 10px 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .nav-item:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .nav-item.active {
+      background-color: var(--bg-active);
+      font-weight: 500;
+    }
+
+    .nav-icon {
+      width: 16px;
+      height: 16px;
+      color: var(--accent-blue);
+      flex-shrink: 0;
+    }
+
+    .playlist-thumb-sm {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      flex-shrink: 0;
+    }
+
+    /* 2. メインエリア */
+    .main-content {
+      flex: 1;
+      overflow-y: auto;
+      position: relative;
+      padding-bottom: 110px; /* 下部プレイヤー分の余白 */
+    }
+
+    /* 上部フローティングバー */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 28px;
+      background: linear-gradient(to bottom, rgba(30, 30, 30, 0.85), rgba(30, 30, 30, 0));
+      backdrop-filter: blur(8px);
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-btn, .pill-group {
+      background-color: var(--bg-pill);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      border-radius: 999px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .pill-btn {
+      width: 32px;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .pill-group button {
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      padding: 0 12px;
+      height: 100%;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .pill-group button:hover, .pill-btn:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .search-box {
+      background-color: var(--bg-pill);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      height: 32px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 210px;
+    }
+
+    .search-box input {
+      background: none;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-size: 13px;
+      width: 100%;
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-secondary);
+    }
+
+    /* 3. プレイリストヘッダー */
+    .playlist-hero {
+      display: flex;
+      align-items: flex-end;
+      gap: 28px;
+      padding: 8px 36px 28px;
+    }
+
+    .hero-artwork {
+      width: 220px;
+      height: 220px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 50% 65%, #a1c4fd 0%, #1d3557 55%, #0b132b 100%);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+      flex-shrink: 0;
+    }
+
+    .hero-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 180px;
+    }
+
+    .playlist-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .circle-action-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: var(--bg-pill);
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .play-primary-btn {
+      height: 36px;
+      padding: 0 36px;
+      border-radius: 999px;
+      background-color: #ffffff;
+      color: #000000;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .play-primary-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* 4. トラックリスト */
+    .track-list-container {
+      padding: 0 36px;
+    }
+
+    .track-header {
+      display: grid;
+      grid-template-columns: 28px 1fr 70px 32px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .track-header-time {
+      border-left: 1px solid var(--border-color);
+      padding-left: 12px;
+    }
+
+    .track-row {
+      display: grid;
+      grid-template-columns: 28px 44px 1fr 70px 32px;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-color);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .track-row:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .star-col {
+      text-align: center;
+      color: var(--accent-star);
+      font-size: 13px;
+    }
+
+    .track-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .track-meta {
+      min-width: 0;
+    }
+
+    .track-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .explicit-badge {
+      font-size: 9px;
+      background: rgba(255, 255, 255, 0.25);
+      color: var(--bg-main);
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    .track-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-duration {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums; /* 数字の幅を揃える */
+      padding-left: 12px;
+    }
+
+    .track-more {
+      color: var(--text-secondary);
+      text-align: center;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    /* 5. 下部フローティングプレイヤー */
+    .floating-player {
+      position: fixed;
+      bottom: 18px;
+      left: calc(var(--sidebar-width) + (100% - var(--sidebar-width)) / 2);
+      transform: translateX(-50%);
+      width: min(680px, calc(100% - var(--sidebar-width) - 48px));
+      height: 56px;
+      background-color: var(--bg-glass);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      z-index: 30;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .player-controls button {
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .player-controls button.active-ctrl {
+      color: var(--accent-blue);
+    }
+
+    .now-playing {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      max-width: 280px;
+      margin: 0 16px;
+      min-width: 0;
+    }
+
+    .now-playing-thumb {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      flex-shrink: 0;
+    }
+
+    .now-playing-text {
+      min-width: 0;
+    }
+
+    .now-playing-title {
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .now-playing-artist {
+      font-size: 11px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-extra {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 左サイドバー -->
+  <aside class="sidebar">
+    <div class="window-controls">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-item"><span class="nav-icon">🔍</span>検索</div>
+      <div class="nav-item active"><span class="nav-icon">🏠</span>ホーム</div>
+      <div class="nav-item"><span class="nav-icon">⊞</span>新着</div>
+      <div class="nav-item"><span class="nav-icon">📡</span>ラジオ</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">ライブラリ</div>
+      <div class="nav-item"><span class="nav-icon">📌</span>ピン留め</div>
+      <div class="nav-item"><span class="nav-icon">🕒</span>最近追加した項目</div>
+      <div class="nav-item"><span class="nav-icon">🎤</span>アーティスト</div>
+      <div class="nav-item"><span class="nav-icon">💿</span>アルバム</div>
+      <div class="nav-item"><span class="nav-icon">🎵</span>曲</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">プレイリスト</div>
+      <div class="nav-item"><span class="nav-icon">📑</span>すべてのプレイリスト</div>
+      <div class="nav-item"><span class="nav-icon">★</span>お気に入りの曲</div>
+      <div class="nav-item"><span class="playlist-thumb-sm"></span>interesting</div>
+      <div class="nav-item"><span class="playlist-thumb-sm" style="background: linear-gradient(135deg, #2af598, #009efd);"></span>listening</div>
+      <div class="nav-item"><span class="playlist-thumb-sm" style="background: linear-gradient(135deg, #f6d365, #fda085);"></span>Relux pianos</div>
+    </div>
+  </aside>
+
+  <!-- 2. メインエリア -->
+  <main class="main-content">
+    <!-- 上部フローティングバー -->
+    <header class="top-bar">
+      <button class="pill-btn">‹</button>
+      <div class="top-bar-right">
+        <div class="pill-group">
+          <button>👤+</button>
+          <button>✎</button>
+        </div>
+        <div class="pill-group">
+          <button>↑</button>
+          <button>•••</button>
+          <button>☰</button>
+        </div>
+        <div class="search-box">
+          <span style="color: var(--text-secondary); font-size: 12px;">🔍</span>
+          <input type="text" placeholder="プレイリストで検索" />
+        </div>
+      </div>
+    </header>
+
+    <!-- 3. プレイリストヘッダー -->
+    <section class="playlist-hero">
+      <div class="hero-artwork"></div>
+      <div class="hero-info">
+        <div class="playlist-title">K1</div>
+        <div class="hero-actions">
+          <button class="circle-action-btn" title="シャッフル">🔀</button>
+          <button class="play-primary-btn">▶ 再生</button>
+          <button class="circle-action-btn" title="ダウンロード">↓</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. トラックリスト -->
+    <section class="track-list-container">
+      <div class="track-header">
+        <div></div>
+        <div>曲</div>
+        <div class="track-header-time">時間</div>
+        <div></div>
+      </div>
+
+      <div class="track-row">
+        <div class="star-col"></div>
+        <div class="track-thumb"></div>
+        <div class="track-meta">
+          <div class="track-title">開演</div>
+          <div class="track-sub">開演 - Single / marasy &amp; 初音ミク</div>
+        </div>
+        <div class="track-duration">3:32</div>
+        <div class="track-more">•••</div>
+      </div>
+
+      <div class="track-row">
+        <div class="star-col"></div>
+        <div class="track-thumb" style="background: linear-gradient(135deg, #89f7fe, #66a6ff);"></div>
+        <div class="track-meta">
+          <div class="track-title">ひこうき雲</div>
+          <div class="track-sub">ひこうき雲 - Single / 荒井由実</div>
+        </div>
+        <div class="track-duration">3:26</div>
+        <div class="track-more">•••</div>
+      </div>
+
+      <div class="track-row">
+        <div class="star-col">☆</div>
+        <div class="track-thumb" style="background: linear-gradient(135deg, #43e97b, #38f9d7);"></div>
+        <div class="track-meta">
+          <div class="track-title">猫</div>
+          <div class="track-sub">僕たちがやりました - EP / DISH//</div>
+        </div>
+        <div class="track-duration">4:36</div>
+        <div class="track-more">•••</div>
+      </div>
+
+      <div class="track-row">
+        <div class="star-col"></div>
+        <div class="track-thumb" style="background: linear-gradient(135deg, #f83600, #f9d423);"></div>
+        <div class="track-meta">
+          <div class="track-title">NO BATIDÃO <span class="explicit-badge">E</span></div>
+          <div class="track-sub">NO BATIDÃO - Single / ZXKAI &amp; slxughter</div>
+        </div>
+        <div class="track-duration">1:30</div>
+        <div class="track-more">•••</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. 下部フローティングプレイヤー -->
+  <div class="floating-player">
+    <div class="player-controls">
+      <button class="active-ctrl">🔀</button>
+      <button>⏮</button>
+      <button style="font-size: 18px;">▶</button>
+      <button>⏭</button>
+      <button>🔁</button>
+    </div>
+
+    <div class="now-playing">
+      <div class="now-playing-thumb"></div>
+      <div class="now-playing-text">
+        <div class="now-playing-title">III</div>
+        <div class="now-playing-artist">宝鐘マリン &amp; Kobo Kanaeru — III - Single</div>
+      </div>
+    </div>
+
+    <div class="player-extra">
+      <span>•••</span>
+      <span>💬</span>
+      <span>☰</span>
+      <span>🔊</span>
+    </div>
+  </div>
+
+</body>
+</html>

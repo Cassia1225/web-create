@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>Lesson 16</title>
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #007f8e;
+            --color-primary-hover: #00636f;
+            --color-text: #1e293b;
+            --color-border: #cbd5e1;
+            --color-background: #f0f5f8;
+            --color-surface: #ffffff;
+
+            --radius-input: 8px;
+            --radius-card: 20px;
+
+            --space-field: 16px;
+            --space-card: 32px;
+
+            --shadow-card:
+                0 8px 24px rgb(15 23 42 / 10%);
+        }
+
+        body {
+            margin: 0;
+            padding: 24px 16px;
+            font-family: system-ui, sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text);
+        }
+
+        /* フォーム全体 */
+        .register-form {
+            width: 100%;
+            max-width: 480px;
+            margin: 20px auto;
+            padding: var(--space-card);
+
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-field);
+
+            background-color: var(--color-surface);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+        }
+
+        /* タイトル */
+        .register-form__title {
+            margin: 0;
+            font-size: 1.75rem;
+        }
+
+        /* 説明文 */
+        .register-form__description {
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* 入力項目のグループ */
+        .register-form__field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* ラベル */
+        .register-form__label {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* 入力欄と選択メニュー */
+        .register-form__input,
+        .register-form__select {
+            width: 100%;
+            padding: 12px;
+
+            font: inherit;
+            color: var(--color-text);
+            background-color: var(--color-surface);
+
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-input);
+
+            transition: border-color 0.2s ease;
+
+            &:focus {
+                border-color: var(--color-primary);
+                outline: 2px solid var(--color-primary);
+                outline-offset: 2px;
+            }
+        }
+
+        /* 利用規約への同意 */
+        .register-form__agreement {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .register-form__checkbox {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--color-primary);
+            cursor: pointer;
+        }
+
+        /* 送信ボタン */
+        .register-form__submit {
+            width: 100%;
+            padding: 14px;
+
+            font: inherit;
+            font-weight: 600;
+            color: white;
+
+            background-color: var(--color-primary);
+            border: none;
+            border-radius: var(--radius-input);
+            cursor: pointer;
+
+            transition:
+                background-color 0.2s ease,
+                transform 0.2s ease;
+
+            &:hover {
+                background-color:
+                    var(--color-primary-hover);
+            }
+
+            &:active {
+                transform: scale(0.98);
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--color-primary);
+                outline-offset: 3px;
+            }
+        }
+
+        /* スマートフォンへの対応 */
+        @media (max-width: 480px) {
+            .register-form {
+                padding: 24px;
+            }
+        }
+
+        /* 動きの軽減設定への対応 */
+        @media (prefers-reduced-motion: reduce) {
+            .register-form__input,
+            .register-form__select,
+            .register-form__submit {
+                transition: none;
+            }
+
+            .register-form__submit:active {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <form
+            action="/register"
+            method="post"
+            class="register-form"
+        >
+            <h1 class="register-form__title">
+                アカウント作成
+            </h1>
+
+            <p class="register-form__description">
+                必要な情報を入力してください。
+            </p>
+
+            <!-- ユーザー名 -->
+            <div class="register-form__field">
+                <label
+                    for="username"
+                    class="register-form__label"
+                >
+                    ユーザー名
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    class="register-form__input"
+                    placeholder="ユーザー名を入力"
+                    autocomplete="username"
+                >
+            </div>
+
+            <!-- メールアドレス -->
+            <div class="register-form__field">
+                <label
+                    for="usermail"
+                    class="register-form__label"
+                >
+                    メールアドレス
+                </label>
+
+                <input
+                    type="email"
+                    id="usermail"
+                    name="usermail"
+                    class="register-form__input"
+                    placeholder="example@mail.com"
+                    autocomplete="email"
+                >
+            </div>
+
+            <!-- パスワード -->
+            <div class="register-form__field">
+                <label
+                    for="password"
+                    class="register-form__label"
+                >
+                    パスワード
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="register-form__input"
+                    placeholder="パスワードを入力"
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <!-- 利用目的 -->
+            <div class="register-form__field">
+                <label
+                    for="goal"
+                    class="register-form__label"
+                >
+                    利用目的
+                </label>
+
+                <select
+                    id="goal"
+                    name="goal"
+                    class="register-form__select"
+                >
+                    <option value="">
+                        選択してください
+                    </option>
+
+                    <option value="learning">
+                        学習
+                    </option>
+
+                    <option value="development">
+                        アプリ開発
+                    </option>
+
+                    <option value="work">
+                        仕事
+                    </option>
+
+                    <option value="other">
+                        その他
+                    </option>
+                </select>
+            </div>
+
+            <!-- 利用規約への同意 -->
+            <div class="register-form__agreement">
+                <input
+                    type="checkbox"
+                    id="agree"
+                    name="agree"
+                    value="yes"
+                    class="register-form__checkbox"
+                >
+
+                <label for="agree">
+                    利用規約に同意する
+                </label>
+            </div>
+
+            <!-- 送信ボタン -->
+            <button
+                type="submit"
+                class="register-form__submit"
+            >
+                アカウントを作成
+            </button>
+        </form>
+    </main>
+</body>
+</html>
