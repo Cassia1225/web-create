@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script>
+        const password = 
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        #register-form {
+            max-width: 450px;
+            width: 100%;
+            height: 80vh;
+            margin: 0 auto;
+            margin-top: 30px;
+            border: 2px solid #000000;
+        }
+
+
+        .register-form__input {
+
+            animation: fadeIn 1s ease-in-out;
+
+            &:user-invalid {
+                border-color: red;
+            }
+            &:user-valid {
+                border-color: green;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <form action="#" id="register-form" name="register-form" method="post">
+        <label for="username">ユーザー名</label>
+        <input type="text" class="register-form__input" id="username" name="username" required>
+
+        <label for="mail" id="mail">メール</label>
+        <input type="email" class="register-form__input" id="mail" name="mail" required>
+
+        <input type="text" class="register-form__input" name="num" id="num" minlength="3" maxlength="10" required>
+
+        <input type="number" class="register-form__input" id="quantity" name="quantity" min="5" max="30" step="5" required>
+
+        <div id="password">
+            <input type="password" id="pass" name="pass">
+            <input type="password" id="pass-confirm" name="pass-confirm">
+        </div>
+        <button type="submit">click</button>
+    </form>
+</body>
+</html>
